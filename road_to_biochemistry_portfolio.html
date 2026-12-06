@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Academic and professional portfolio in biochemistry, laboratory science, and research interests.">
+  <title>Road to Biochemistry | Isis Ramirez Rea</title>
+  <style>
+    :root {
+      --forest: #234b3a;
+      --deep: #173629;
+      --sage: #dce8dc;
+      --pale: #f3f7f1;
+      --leaf: #789b7d;
+      --ink: #25332d;
+      --muted: #64716a;
+      --paper: #ffffff;
+      --line: #e2e8e2;
+      --navy: #233b54;
+      --shadow: 0 14px 35px rgba(25, 55, 39, .09);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 82px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Aptos", "Segoe UI", Arial, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 14px max(5vw, 22px);
+      background: rgba(255,255,255,.95);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+    .brand {
+      color: var(--forest);
+      text-decoration: none;
+      font-family: Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: bold;
+      letter-spacing: .02em;
+      white-space: nowrap;
+    }
+    .brand span { color: var(--leaf); }
+    nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 7px 18px; }
+    nav a {
+      text-decoration: none;
+      color: #4e5d54;
+      font-size: .88rem;
+      font-weight: 600;
+    }
+    nav a:hover, nav a:focus { color: var(--forest); text-decoration: underline; text-underline-offset: 5px; }
+
+    .hero {
+      min-height: 570px;
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      align-items: center;
+      gap: 50px;
+      padding: 90px max(8vw, 24px);
+      background:
+        radial-gradient(circle at 85% 22%, rgba(255,255,255,.65), transparent 24%),
+        linear-gradient(125deg, #eaf2e8 0%, #d9e7d9 55%, #f4f7ef 100%);
+      overflow: hidden;
+    }
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--forest);
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-size: .75rem;
+      font-weight: 800;
+    }
+    h1, h2, h3 { line-height: 1.2; }
+    h1 {
+      max-width: 720px;
+      margin: 0;
+      color: var(--deep);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.8rem, 6vw, 5.4rem);
+      font-weight: 500;
+      letter-spacing: -.045em;
+    }
+    .hero h1 em { color: #66886b; font-weight: 400; }
+    .hero-copy {
+      max-width: 600px;
+      margin: 24px 0 30px;
+      color: #4c5f52;
+      font-size: 1.08rem;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button {
+      display: inline-block;
+      padding: 12px 20px;
+      border: 1px solid var(--forest);
+      border-radius: 4px;
+      background: var(--forest);
+      color: white;
+      text-decoration: none;
+      font-weight: 700;
+      transition: transform .2s, background .2s;
+    }
+    .button:hover { background: var(--deep); transform: translateY(-2px); }
+    .button.secondary { background: transparent; color: var(--forest); }
+    .button.secondary:hover { background: rgba(255,255,255,.55); }
+    .hero-art {
+      position: relative;
+      min-height: 340px;
+      display: grid;
+      place-items: center;
+    }
+    .orb {
+      width: min(330px, 75vw);
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(35,75,58,.18);
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fff 0, #e3eee0 42%, #b9d0b8 100%);
+      box-shadow: 0 25px 70px rgba(35,75,58,.14);
+    }
+    .orb-inner {
+      width: 66%;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(35,75,58,.22);
+      border-radius: 50%;
+      color: var(--forest);
+      font-family: Georgia, serif;
+      font-size: 3.2rem;
+      background: rgba(255,255,255,.48);
+    }
+    .leaf {
+      position: absolute;
+      color: #739878;
+      font-size: 3rem;
+      opacity: .8;
+    }
+    .leaf.one { top: 4%; right: 8%; transform: rotate(28deg); }
+    .leaf.two { bottom: 8%; left: 4%; transform: rotate(-35deg); }
+    .leaf.three { top: 15%; left: 5%; font-size: 2rem; transform: rotate(-18deg); }
+
+    section { padding: 88px max(8vw, 24px); }
+    .section-heading { max-width: 720px; margin-bottom: 38px; }
+    .section-heading h2 {
+      margin: 0 0 12px;
+      color: var(--deep);
+      font-family: Georgia, serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 500;
+      letter-spacing: -.025em;
+    }
+    .section-heading p { margin: 0; color: var(--muted); }
+    .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 60px; align-items: start; }
+    .about-note {
+      padding: 30px;
+      background: var(--pale);
+      border-left: 4px solid var(--leaf);
+    }
+    .about-note strong { color: var(--forest); }
+    .about-copy p:first-child { margin-top: 0; }
+    .soft-section { background: var(--pale); }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .card {
+      padding: 26px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      box-shadow: 0 7px 22px rgba(25,55,39,.035);
+    }
+    .card .number {
+      color: var(--leaf);
+      font-family: Georgia, serif;
+      font-size: 1.1rem;
+    }
+    .card h3 { margin: 10px 0; color: var(--navy); font-size: 1.15rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .95rem; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
+    .tag {
+      padding: 7px 12px;
+      border-radius: 30px;
+      background: #edf3ed;
+      color: #385b43;
+      font-size: .85rem;
+      font-weight: 650;
+    }
+
+    /* Academic sections use a quieter, more formal visual style. */
+    .academic {
+      background: #f7f8fa;
+    }
+    .academic .section-heading h2 { color: var(--navy); }
+    .academic .eyebrow { color: #526d88; }
+    .project-list { display: grid; gap: 16px; }
+    .project {
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 25px;
+      padding: 25px 28px;
+      background: white;
+      border: 1px solid #e2e6eb;
+      border-radius: 5px;
+    }
+    .project-type {
+      color: #61778e;
+      font-size: .77rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .project h3 { margin: 4px 0 8px; color: var(--navy); }
+    .project p { margin: 0; color: #5f6974; }
+    .project .small { margin-top: 10px; font-size: .88rem; }
+    .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .skill-panel { padding: 25px; border: 1px solid #e2e6eb; background: white; }
+    .skill-panel h3 { margin-top: 0; color: var(--navy); }
+    .skill-panel ul { margin-bottom: 0; padding-left: 20px; color: #5f6974; }
+    .interest-feature {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .interest {
+      min-height: 240px;
+      padding: 30px;
+      border-radius: 7px;
+      background: linear-gradient(145deg, #e7f0e4, #f7f8f3);
+      border: 1px solid #dce8dc;
+    }
+    .interest:nth-child(2) {
+      background: linear-gradient(145deg, #edf1f5, #f8f9fb);
+      border-color: #e2e6eb;
+    }
+    .interest h3 { margin-top: 0; color: var(--forest); font-family: Georgia, serif; font-size: 1.5rem; }
+    .interest:nth-child(2) h3 { color: var(--navy); }
+    .interest p { color: #5f6d64; }
+    .experience-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .experience {
+      padding: 25px;
+      background: white;
+      border: 1px solid #e2e6eb;
+    }
+    .experience h3 { margin: 0 0 8px; color: var(--navy); }
+    .experience p { margin: 0; color: #5f6974; }
+    .contact {
+      background: var(--deep);
+      color: white;
+      text-align: center;
+    }
+    .contact .eyebrow { color: #b9d3b9; }
+    .contact h2 { margin: 0 0 14px; font-family: Georgia, serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 500; }
+    .contact p { color: #d6e2d7; }
+    .contact a { color: white; }
+    footer {
+      padding: 20px;
+      background: #10281d;
+      color: #c6d4c8;
+      text-align: center;
+      font-size: .82rem;
+    }
+    .back-top { display: inline-block; margin-top: 18px; color: #d9ead8; }
+    @media (max-width: 850px) {
+      .topbar { align-items: flex-start; flex-direction: column; gap: 9px; }
+      nav { justify-content: flex-start; }
+      .hero { grid-template-columns: 1fr; padding-top: 65px; }
+      .hero-art { min-height: 260px; }
+      .orb { width: 245px; }
+      .about-grid { grid-template-columns: 1fr; gap: 25px; }
+      .cards { grid-template-columns: repeat(2, 1fr); }
+      .project { grid-template-columns: 1fr; gap: 8px; }
+    }
+    @media (max-width: 600px) {
+      nav { gap: 6px 12px; }
+      nav a { font-size: .8rem; }
+      section { padding-top: 65px; padding-bottom: 65px; }
+      .cards, .skills-grid, .interest-feature, .experience-grid { grid-template-columns: 1fr; }
+      .hero { min-height: auto; }
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="topbar">
+    <a class="brand" href="#top">IRR<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Lab Skills</a>
+      <a href="#interests">Research Interests</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Biochemistry · Research · Discovery</p>
+        <h1>Road to <em>Biochemistry.</em></h1>
+        <p class="hero-copy">
+          Welcome to my academic portfolio. This space brings together my scientific coursework,
+          laboratory experiences, extracurricular involvement, and the research questions I hope
+          to explore in the future.
+        </p>
+        <div class="actions">
+          <a class="button" href="#projects">Explore my work</a>
+          <a class="button secondary" href="#about">Get to know me</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Decorative botanical-inspired initials illustration">
+        <span class="leaf one" aria-hidden="true">❧</span>
+        <span class="leaf two" aria-hidden="true">❧</span>
+        <span class="leaf three" aria-hidden="true">✦</span>
+        <div class="orb"><div class="orb-inner">IR</div></div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-heading">
+        <p class="eyebrow">01 / About me</p>
+        <h2>Science is a process of curiosity.</h2>
+        <p>A little about my background, what motivates this portfolio, and how to explore it.</p>
+      </div>
+      <div class="about-grid">
+        <aside class="about-note">
+          <p><strong>Isis Ramirez Rea</strong></p>
+          <p>Candidate for a Bachelor of Science in Biochemistry</p>
+          <p>Northeastern University</p>
+          <p>This portfolio is a growing record of my academic development and scientific interests.</p>
+        </aside>
+        <div class="about-copy">
+          <p>
+            I am a biochemistry student interested in green cheimstry, forensics and cosmetics chemistry
+            I am passionate in understanding complex questions and to solve practical problems. Through my coursework,
+            I have developed experience with laboratory experiments, scientific writing, data
+            analysis, and communicating technical information.
+          </p>
+          <p>
+            I created this website to bring my academic work and experiences together in one
+            accessible place. Unlike a traditional résumé, this portfolio provides context for
+            selected projects and highlights the methods, skills, and learning behind them.
+          </p>
+          <p>
+            Visitors can begin with the academic projects, explore the laboratory skills section,
+            or learn more about the scientific topics I hope to investigate. Each project will
+            include a short, approachable explanation so that readers do not need an extensive
+            science background to understand its purpose.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="academic">
+      <div class="section-heading">
+        <p class="eyebrow">02 / Academic projects</p>
+        <h2>Learning through investigation.</h2>
+        <p>
+          Selected coursework and laboratory projects. These summaries are starting points;
+          add your final reports, figures, and supporting documents where indicated.
+        </p>
+      </div>
+      <div class="project-list">
+        <article class="project">
+          <div class="project-type">Analytical chemistry</div>
+          <div>
+            <h3>Glucose Measurement Using an Enzyme Electrode</h3>
+            <p>
+              An electrochemical experiment using chronoamperometry to estimate glucose
+              concentrations in prepared standards and unknown samples. The project connects
+              calibration data with quantitative analysis.
+            </p>
+            <p class="small"><strong>Methods and skills:</strong> chronoamperometry, calibration curves, data analysis, concentration calculations.</p>
+            <h3>Chromatographic Methods of Quality Control for Over-the-Counter Analgesics (UPLC)</h3>
+            <p>
+              Used ultra-performance liquid chromatography (UPLC) to separate and analyze compounds
+              found in over-the-counter analgesics. Explored the application of chromatography in
+              pharmaceutical quality control.
+            </p>
+            <h3>Dyes and Candies: Identification of Food Dyes through Gel Electrophoresis</h3>
+            <p> 
+              Investigated the identification of food dyes present in candies using agarose gel 
+              electrophoresis and UV-Vis absorbance spectroscopy. Compared dye migration patterns 
+              and absorption spectra to characterize the samples.
+            </p>
+            <h3>Measurement of Glucose Using Electrochemical-Enzymatic Assays</h3>
+            <h3> Quantitation of Free Thiols Using Ellman's Reagent</h3>
+            <p>
+              Developed a standard curve using known concentrations of dithiothreitol (DTT) and 
+              Ellman's reagent. Applied the calibration curve to estimate the concentration of free 
+              thiols in a commercially available dietary supplement.
+            </p>
+            <h3>Purity Determination of S-Ibuprofen by Differential Scanning Calorimetry (DSC)</h3>
+            <h3>Measuring the Resonance Energy of Benzene Using Bomb Calorimetry</h3>
+            <p> 
+              Applied bomb calorimetry to measure the heat released during combustion and
+             investigate the thermodynamic properties associated with benzene's resonance energy.
+            </p>
+            <h3>Kinetic Study of Alkaline Phosphatase</h3>
+          </div>
+        </article>
+        <article class="project">
+          <div class="project-type">Bioanalytical chemistry</div>
+          <div>
+            <h3>Analysis of Suvorexant in Human Urine Using HPTLC</h3>
+            <p>
+              A project exploring a high-performance thin-layer chromatography method for
+              detecting and analyzing a pharmaceutical compound in a biological sample.
+              It demonstrates how analytical methods can be applied to forensic and
+              bioanalytical questions.
+            </p>
+            <p class="small"><strong>Methods and skills:</strong> sample preparation, thin-layer chromatography, analytical separation, method evaluation.</p>
+            <p class="small"><a href="#">Add project report (replace this link)</a></p>
+            <h3>Quantitation of Salivary Cortisol by ELISA</h3>
+            <p>
+             Used an enzyme-linked immunosorbent assay (ELISA) to quantify cortisol 
+             concentrations in saliva samples. Analyzed absorbance measurements and
+             calibration data to evaluate cortisol levels across different samples.
+            </p>
+            <h3>Quantitative Analysis of Over-the-Counter hCG Test Strips</h3>
+            <p> 
+              Investigated a method for quantitatively analyzing over-the-counter 
+              hCG pregnancy test strips using ImageJ image analysis. Explored how 
+              image-based measurements can provide quantitative information beyond 
+              traditional qualitative colorimetric interpretation.
+            </p>
+            <h3> LC-MS Analysis of Trypsin-Digested Ubiquitin</h3>
+            <p> 
+              Prepared recombinant ubiquitin for bottom-up proteomic analysis through 
+              protein denaturation, trypsin digestion, and C18 desalting. Used liquid
+              chromatography-mass spectrometry (LC-MS) to separate and analyze resulting 
+              peptides, comparing mass-to-charge ratios and charge states to identify 
+              ubiquitin-associated signals. A negative control was processed alongside the sample.
+            </p>
+            <h3> Acne Treatment Analysis Project: Evaluting Antimicrobiol Treatments Against Cutibacterium Acnes</h3>
+            <p>
+              Investigated the antimicrobial effectiveness of tea tree oil, clindamycin, 
+              and benzoyl peroxide against Cutibacterium acnes. The experiment also examined 
+              the influence of blue-light exposure on bacterial growth and treatment effectiveness.
+             Bacterial growth was evaluated through zone-of-inhibition measurements following 
+             incubation under controlled conditions. 
+            </p>
+            <p class="small"><strong>Methods and skills:</strong> Bacterial culturing, agar plate preparation, antimicrobial susceptibility testing, anaerobic incubation, and zone-of-inhibition analysis.</p>
+            <p class="small"><a href="#"> https://docs.google.com/document/d/1flY7TIySqYllo2iesj_lf1f_-kw0zSvikPoOl3EU95w/edit?usp=sharing </a></p>
+            <img src="images/Acne Treatment.jpeg"
+            alt="Acne Treatment Analysis Project"
+            class= "project-image">
+            </style>
+          </div>
+        </article>
+        <article class="project">
+          <div class="project-type">Spectroscopy</div>
+          <div>
+            <h3>Protein and Biomolecule Characterization</h3>
+            <p>
+              Laboratory work involving spectroscopic techniques to examine biomolecules
+              and interpret signals associated with molecular structure and sample composition.
+            </p>
+            <p class="small"><strong>Methods and skills:</strong> FTIR spectroscopy, fluorescence, absorbance measurements, spectral interpretation.</p>
+            <p class="small"><a href="#">Add project report (replace this link)</a></p>
+            <h3>Electronic Absorption Spectroscopy of Conjugated Dyes</h3>
+            <p>
+              Investigated the electronic absorption properties of conjugated dyes using UV-Vis spectroscopy.
+             Examined absorption spectra and explored the relationship between molecular structure and 
+             electronic transitions.
+            </p>
+            <h3>Myoglobin Denaturation in the Presence of Guanidinium Hydrochloride </h3>
+            <p> 
+              Investigated protein unfolding by exposing myoglobin to different concentrations of guanidinium 
+              hydrochloride (GuHCl). Used fluorescence spectroscopy and Soret absorbance spectroscopy 
+              to monitor structural changes associated with protein denaturation.
+            </p>
+            <h3> Kinetics of Fluorescence Quenching</h3>
+            <p> 
+              Explored the fundamentals of fluorescence spectroscopy by examining changes 
+              in fluorescence intensity. Constructed and interpreted Stern-Volmer plots to 
+              investigate fluorescence quenching behavior.
+            </p>
+            <h3>IR and NMR Spectroscopy</h3>
+            <p> 
+              Explored infrared (IR) and nuclear magnetic resonance (NMR) spectroscopy as analytical 
+              techniques for characterizing molecular structures and identifying chemical 
+              environments within compounds.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills" class="academic">
+      <div class="section-heading">
+        <p class="eyebrow">03 / Laboratory and technical skills</p>
+        <h2>Methods, instruments, and analysis.</h2>
+        <p>
+          A developing collection of techniques practiced through coursework and laboratory
+          experiences. Only retain skills you can confidently explain or demonstrate.
+        </p>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-panel">
+          <h3>Analytical techniques</h3>
+          <ul>
+            <li>High-performance thin-layer chromatography (HPTLC)</li>
+            <li>Fourier-transform infrared spectroscopy (FTIR)</li>
+            <li>UV-visible absorbance spectroscopy</li>
+            <li>Fluorescence spectroscopy</li>
+            <li>Chronoamperometry and electrochemical analysis</li>
+          </ul>
+        </div>
+        <div class="skill-panel">
+          <h3>Laboratory practices</h3>
+          <ul>
+            <li>Solution preparation and serial dilutions</li>
+            <li>Sample preparation and filtration</li>
+            <li>Liquid Cultures</li>
+            <li>Gram Staining</li>
+            <li>Measuring Optical Density and Preparing NGM Plates</li>
+            <li> Chemotaxis Assay</li>
+            <li>DNA Purification and PCR</li>
+            <li> Titration</li>
+            <li>Crystallization</li>
+            <li> Vacuum Filtration</li>
+            <li> Distillation</li>
+            <li>Calibration and quantitative measurements</li>
+            <li> Dissection of Invertebrate and Vertebrate</li>
+          </ul>
+        </div>
+        <div class="skill-panel">
+          <h3>Data and interpretation</h3>
+          <ul>
+            <li>Calibration curves and regression analysis</li>
+            <li>Interpreting spectra and analytical results</li>
+            <li>Evaluating uncertainty and experimental error</li>
+            <li>Scientific graphing and data presentation</li>
+          </ul>
+        </div>
+        <div class="skill-panel">
+          <h3>Scientific communication</h3>
+          <ul>
+            <li>Laboratory report writing</li>
+            <li>Literature research and source evaluation</li>
+            <li>Presenting scientific findings</li>
+            <li>Explaining technical concepts to broader audiences</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="interests" class="soft-section">
+      <div class="section-heading">
+        <p class="eyebrow">04 / Research interests</p>
+        <h2>Questions I want to explore.</h2>
+        <p>
+          These areas represent topics I am interested in learning more about and potentially
+          pursuing through future coursework or research.
+        </p>
+      </div>
+      <div class="interest-feature">
+        <article class="interest">
+          <h3>Green Chemistry in Cosmetics</h3>
+          <p>
+            I am interested in how principles of green chemistry can contribute to more
+            sustainable cosmetic products and manufacturing. Possible areas of exploration
+            include safer ingredients, renewable raw materials, waste reduction, and the
+            environmental impact of product formulation.
+          </p>
+          <div class="tag-list">
+            <span class="tag">Sustainability</span><span class="tag">Chemical formulation</span><span class="tag">Safer materials</span>
+          </div>
+        </article>
+        <article class="interest">
+          <h3>Forensic Bioanalytical Science</h3>
+          <p>
+            I am interested in how analytical chemistry can support forensic investigations.
+            In particular, I would like to learn more about detecting and identifying
+            compounds in biological samples, evaluating analytical methods, and understanding
+            the reliability of laboratory evidence.
+          </p>
+          <div class="tag-list">
+            <span class="tag">Bioanalysis</span><span class="tag">Chromatography</span><span class="tag">Forensic applications</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="experience" class="academic">
+      <div class="section-heading">
+        <p class="eyebrow">05 / Extracurricular and professional experiences</p>
+        <h2>Learning beyond the laboratory.</h2>
+        <p>
+          Experiences that have helped me develop communication, leadership, teamwork,
+          and community-engagement skills. Along with helping me build a professional network.
+        </p>
+      </div>
+      <div class="experience-grid">
+        <article class="experience">
+          <h3>Community Service and Civic Engagement</h3>
+          <p>
+            Supported community outreach and volunteer coordination, helping connect students
+            with service opportunities and community organizations.
+          </p>
+        </article>
+        <article class="experience">
+          <h3>Discovering Justice</h3>
+          <p>
+            Volunteered as a courthouse tour guide, helping introduce student groups from middle 
+            schoolers to college students to international lawyers about aspects of the justice system.
+          </p>
+        </article>
+        <article class="experience">
+          <h3>Air Force ROTC</h3>
+          <p>
+            Developed leadership, accountability, teamwork, and organizational skills through
+            participation in a structured leadership and service program.
+          </p>
+        </article>
+        <article class="experience">
+          <h3>Academic and Professional Organizations</h3>
+          <p>
+            Participated in academic and professional communities that support career
+            development, networking, and continued learning.
+            <p> 
+              Association of Latino Professionals (ALPFA)</p>
+           <p> Women's Research Engagement Network (WREN)</p>
+           <p>American Society for Biochemistry and Molecular Biology (ASBMB)</p>
+          </p>
+        </article>
+        </article>
+        <article class="experience">
+          <h3>Undergraduate Assistant at Northeastern University– Biology Project Lab </h3>
+          <p>Assisted with laboratory-related projects and research activities within the Biology
+           Project Lab. Gained experience working in an academic laboratory environment while
+            developing practical skills in scientific research, laboratory procedures, and collaboration. 
+          </p>
+          </article>
+          <article class="experience">
+          <h3>Medical Assistant Co-op Intern - Beth Israel Deaconess Hospital Needham</h3>
+          <p>
+            Completed a six-month cooperative education internship as a medical assistant 
+            in the outpatient department. Gained exposure to clinical healthcare operations, 
+            patient interactions, and the coordination of outpatient services while developing 
+            communication, organizational, and professional skills.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <p class="eyebrow">06 / Connect</p>
+      <h2>Thank you for exploring my work.</h2>
+      <p>
+        This portfolio will continue to grow as I complete new projects, gain laboratory
+        experience, and explore future research opportunities.
+      </p>
+      <!-- Add a professional email and LinkedIn URL before publishing. -->
+      <p><a href="mailto:your.email@example.com">your.email@example.com</a></p>
+      <a class="back-top" href="#top">Back to top ↑</a>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Isis Ramirez Rea · Road to Biochemistry
+  </footer>
+</body>
+</html>
